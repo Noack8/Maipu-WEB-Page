@@ -1,0 +1,45 @@
+/* src/components/AnimatedBackground.css */
+.global-animated-bg {
+  position: fixed; /* Fijo para que no haga scroll */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1; /* Detrás de todo el contenido */
+  background-color: #f8fafc; /* Fondo base claro */
+  overflow: hidden;
+}
+
+.wave-bg {
+  position: absolute;
+  width: 200vw;
+  height: 200vh;
+  border-radius: 40%;
+  /* Colores de Maipu con más presencia (opacidad 0.15) */
+}
+
+.wave-bg-1 {
+  top: -80vh;
+  left: -50vw;
+  background: radial-gradient(circle, rgba(11, 74, 142, 0.15) 0%, transparent 60%);
+  animation: rotateWave 25s infinite linear;
+}
+
+.wave-bg-2 {
+  top: -60vh;
+  left: -80vw;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.12) 0%, transparent 60%);
+  animation: rotateWave 35s infinite linear reverse;
+}
+
+.wave-bg-3 {
+  top: -90vh;
+  left: -30vw;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.08) 0%, transparent 60%);
+  animation: rotateWave 45s infinite linear;
+}
+
+@keyframes rotateWave {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
