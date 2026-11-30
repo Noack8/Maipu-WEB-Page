@@ -1,4 +1,3 @@
-// src/components/AnimatedBackground.jsx
 import './AnimatedBackground.css';
 
 function AnimatedBackground() {

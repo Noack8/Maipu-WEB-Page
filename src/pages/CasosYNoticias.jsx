@@ -4,44 +4,33 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import { postsData } from '../data/postsData';
+import logoMaipu from '../assets/logo_en.png'; // Ajusta tu ruta
 import './CasosYNoticias.css';
-import logoMaipu from '/logo_en.png'; 
 
-function CasosYNoticias() {
+function CasosYNoticias({ onViewDetail }) {
   const sortedPosts = [...postsData].sort((a, b) => b.id - a.id);
 
   return (
     <div className="feed-page">
-      {/* 2. FONDO ANIMADO (Malla de partículas) */}
-      <div className="animated-bg">
-        <div className="wave wave1"></div>
-        <div className="wave wave2"></div>
-        <div className="wave wave3"></div>
-      </div>
-
       <div className="feed-header">
         <h1>Casos y Noticias</h1>
         <p>Descubre lo que está pasando en Maipu México</p>
       </div>
 
       <div className="feed-container">
-        {/* Usamos el arreglo ordenado */}
         {sortedPosts.map((post) => (
           <article key={post.id} className="post-card">
-            
             <div className="post-header">
               <div className="logos-container">
                 <div className="logo-circle maipu-logo">
                   <img src={logoMaipu} alt="Maipu" />
                 </div>
-                
                 {post.logoColaborador && (
                   <div className="logo-circle collaborator-logo">
                     <img src={post.logoColaborador} alt="Colaborador" />
                   </div>
                 )}
               </div>
-              
               <div>
                 <h3 className="post-title">{post.titulo}</h3>
                 <p className="post-date">{post.fecha}</p>
@@ -53,7 +42,7 @@ function CasosYNoticias() {
                 modules={[Pagination, Navigation, Autoplay]}
                 pagination={{ clickable: true }}
                 navigation={true}
-                autoplay={{ delay: 4000, disableOnInteraction: false }}
+                autoplay={{ delay: 3500, disableOnInteraction: false }}
                 loop={post.media.length > 1}
                 spaceBetween={0}
                 slidesPerView={1}
@@ -62,7 +51,7 @@ function CasosYNoticias() {
                 {post.media.map((item, index) => (
                   <SwiperSlide key={index}>
                     {item.type === 'image' ? (
-                      <img src={item.src} alt={`${post.titulo} - Imagen ${index + 1}`} className="post-media" />
+                      <img src={item.src} alt={post.titulo} className="post-media" />
                     ) : (
                       <video src={item.src} controls className="post-media" />
                     )}
@@ -73,13 +62,17 @@ function CasosYNoticias() {
 
             <div className="post-footer">
               <p className="post-description">{post.descripcion}</p>
+              <button 
+                className="btn-leer-mas" 
+                onClick={() => onViewDetail(post, 'casos-y-noticias')}
+              >
+                Leer más
+              </button>
             </div>
-
           </article>
         ))}
       </div>
     </div>
   );
 }
-
 export default CasosYNoticias;

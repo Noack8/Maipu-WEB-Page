@@ -37,14 +37,21 @@ body {
   background: var(--bg);          /* ← asegura blanco también en body */
 }
 
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
 #root {
   width: 100%;
-  min-height: 100svh;
-  display: flex;
+  min-height: 100vh;
+  /*display: flex;
   flex-direction: column;
   box-sizing: border-box;
   background: var(--bg);
-  text-align: center;
+  text-align: center;*/
 }
 
 h1,

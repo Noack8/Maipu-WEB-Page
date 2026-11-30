@@ -1,9 +1,10 @@
-import logo from '../assets/logo_en.png'
-import { SECTIONS } from '../config/sections'
+import logo from '../assets/logo_en.png'; // Ajusta tu ruta
+import { SECTIONS } from '../config/sections';
+import './Navbar.css';
 
 function Navbar({ activeSection, onNavigate }) {
   return (
-    <nav className="topbar" aria-label="Navegación principal">
+    <nav className="topbar">
       <a
         href="#inicio"
         className="topbar-brand"
@@ -17,7 +18,7 @@ function Navbar({ activeSection, onNavigate }) {
           <li key={section.id}>
             <button
               type="button"
-              className={`topbar-link${activeSection === section.id ? ' is-active' : ''}`}
+              className={`topbar-link ${activeSection === section.id ? 'is-active' : ''}`}
               onClick={() => onNavigate(section.id)}
             >
               {section.label}

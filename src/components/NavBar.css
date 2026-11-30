@@ -1,0 +1,62 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  height: 80px;
+  background-color: #ffffff; /* Mantenemos el navbar blanco para que resalte el logo */
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+  z-index: 10; /* Para que esté por encima del fondo animado */
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.topbar-logo {
+  height: 30px;
+  width: auto;
+}
+
+.topbar-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 30px;
+}
+
+.topbar-link {
+  background: transparent;
+  border: none;
+  color: #333333;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 10px 0;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.topbar-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background-color: #0b4a8e;
+  transition: width 0.3s ease;
+}
+
+.topbar-link:hover, .topbar-link.is-active {
+  color: #0b4a8e;
+}
+
+.topbar-link:hover::after, .topbar-link.is-active::after {
+  width: 100%;
+}
