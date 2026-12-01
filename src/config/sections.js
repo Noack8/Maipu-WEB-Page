@@ -1,8 +1,7 @@
-// src/config/sections.js
 export const SECTIONS = [
-  { id: 'inicio', label: 'Inicio' },
+  { id: 'inicio', label: 'Acerca de Maipu' }, // Antes era Inicio
   { id: 'casos-y-noticias', label: 'Casos y Noticias' },
-  { id: 'casos-exito', label: 'Casos de Éxito' },
+  { id: 'nuevos-lanzamientos', label: 'Nuevos Lanzamientos' }, // Nueva sección
   { id: 'eventos', label: 'Eventos' },
-  { id: 'acerca-de', label: 'Acerca de Nosotros' },
-]
+  { id: 'contacto', label: 'Contáctanos' }, // Antes era Acerca de Nosotros
+];

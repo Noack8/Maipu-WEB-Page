@@ -2,9 +2,51 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  position: relative; 
 }
 
 .app-main {
   flex: 1;
-  background-color: transparent; /* Transparente para ver las olas */
+  background-color: transparent; 
+  position: relative; 
+  z-index: 1; 
+}
+
+/* =========================================
+   ESTILO GLOBAL PARA LOS BOTONES DE ACCIÓN
+   ========================================= */
+.card-button {
+  /* Mismo degradado que el Navbar */
+  background: linear-gradient(90deg, #0b1f3a 0%, #1a73e8 100%);
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px; /* Bordes redondeados */
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  
+  /* Una sombra azul sutil para darle volumen */
+  box-shadow: 0 4px 12px rgba(11, 74, 142, 0.3);
+  
+  /* Animación suave para todos los efectos */
+  transition: all 0.3s ease;
+  
+  /* Para que se alinee correctamente en las tarjetas */
+  align-self: flex-start; 
+  margin-top: 10px;
+}
+
+.card-button:hover {
+  /* Al pasar el mouse, el degradado se invierte un poco y la sombra crece */
+  background: linear-gradient(90deg, #1a73e8 0%, #0b1f3a 100%);
+  box-shadow: 0 6px 15px rgba(11, 74, 142, 0.5);
+  transform: translateY(-2px); /* El botón "salta" ligeramente hacia arriba */
+}
+
+.card-button:active {
+  /* Cuando le das clic, se presiona un poco */
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(11, 74, 142, 0.3);
 }

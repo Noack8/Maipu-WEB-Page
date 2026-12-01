@@ -1,57 +1,106 @@
+import { useEffect, useRef } from 'react'
 import './Inicio.css'
-// Asegúrate de tener estas imágenes en src/assets o cámbialas por URLs
-import heroBg from '../assets/hero-bg.png' 
-import edificioImg from '../assets/building.jpg' 
+import heroImg from '../assets/building.jpg' 
+import maipuEdificio from '../assets/building.jpg' 
+
+const AnimateOnScroll = ({ children }) => {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible')
+        }
+      },
+      { threshold: 0.1 }
+    )
+    if (ref.current) observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div ref={ref} className="fade-in-section">
+      {children}
+    </div>
+  )
+}
 
 function Inicio({ onNavigate }) {
   return (
     <div className="inicio-page">
-      <section 
-        className="hero-section" 
-        style={{ 
-          backgroundImage: `linear-gradient(rgba(11, 31, 58, 0.4), rgba(11, 31, 58, 0.4)), url(${heroBg})`,
-        }}
-      >
-        <div className="hero-text-container">
+      
+      {/* HERO DIVIDIDO (50% Texto / 50% Imagen) */}
+      <section className="hero-split">
+        
+        {/* Lado Izquierdo (Texto) */}
+        <div className="hero-text-side">
+          {/* TEXTO CON DESTELLO ANIMADO */}
+          <div className="shimmer-text">MAIPU MAKE IT INTELLIGENT</div>
+          
+          {/* TÍTULO PRINCIPAL (Blanco sólido, grande) */}
           <h1 className="hero-title">Soluciones TIC de Alto Nivel</h1>
+          
           <p className="hero-subtitle">
-            Resiliencia, Innovación, Inversión Inteligente & Estrategia | Corporativo y Gobierno
+            Resiliencia, Innovación, Inversión Inteligente & Estrategia para el sector Corporativo y de Gobierno.
           </p>
+          <button className="hero-btn" onClick={() => onNavigate('contacto')}>
+            Contáctanos
+          </button>
+        </div>
+
+        {/* Lado Derecho (Imagen) */}
+        <div className="hero-image-side">
+          <img src={heroImg} alt="Maipu México" />
         </div>
       </section>
 
-      <section className="perfil-corporativo">
-        <h2>Perfil Corporativo</h2>
-        <div className="perfil-content">
-          <div className="perfil-text">
-            <p><strong>Maipu Communication Technologies</strong>, fundada en 1993, es líder en redes seguras, digitalización e IA aplicada, ciberseguridad e infraestructura de TI.</p>
-            <p>Desde 2015 forma parte de <strong>China Electronics Corporation (CEC)</strong>, el grupo más grande de electrónica, semiconductores y TI en China. Ranking Fortune Global 500 por 14 años.</p>
-            <p>Con <strong>+33 años de experiencia</strong>, construimos ecosistemas digitales seguros y autosuficientes.</p>
+      {/* PERFIL CORPORATIVO */}
+      <AnimateOnScroll>
+        <section className="perfil-corporativo">
+          <h2>Perfil Corporativo</h2>
+          <div className="perfil-content">
+            <div className="perfil-text">
+              <p>
+                <strong>Maipu Communication Technologies</strong>, fundada en 1993, es líder en redes seguras, digitalización e IA aplicada, ciberseguridad e infraestructura de TI.
+              </p>
+              <p>
+                Desde 2015 forma parte de <strong>China Electronics Corporation (CEC)</strong>, el grupo más grande de electrónica, semiconductores y TI en China. Ranking Fortune Global 500 por 14 años.
+              </p>
+              <p>
+                Con <strong>+33 años de experiencia</strong>, construimos ecosistemas digitales seguros y autosuficientes.
+              </p>
+            </div>
+            <div className="perfil-image-container">
+              <img src={maipuEdificio} alt="Edificio Corporativo Maipu" />
+            </div>
           </div>
-          <div className="perfil-image-container">
-            <img src={edificioImg} alt="Edificio Corporativo" />
-          </div>
-        </div>
-      </section>
+        </section>
+      </AnimateOnScroll>
 
-      <section className="pilares-tecnologicos">
-        <h2>Telecomunicaciones de Alto Impacto</h2>
-        <div className="pilares-grid">
-          <div className="pilar-card">
-            <h3>Libre Licenciamiento</h3>
-            <p>Funcionalidades avanzadas desbloqueadas desde el primer día, sin costos ocultos.</p>
+      {/* PILARES TECNOLÓGICOS */}
+      <AnimateOnScroll>
+        <section className="pilares-tecnologicos">
+          <h2>Telecomunicaciones de Alto Impacto</h2>
+          <div className="pilares-grid">
+            <div className="pilar-card">
+              <h3>Arquitectura Libre de Licenciamiento</h3>
+              <p>Funcionalidades avanzadas desbloqueadas desde el primer día, sin costos ocultos.</p>
+            </div>
+            <div className="pilar-card">
+              <h3>Actualizaciones de Firmware Perpetuas</h3>
+              <p>Tu infraestructura siempre al día y protegida, sin pagos recurrentes.</p>
+            </div>
+            <div className="pilar-card">
+              <h3>Estabilidad Crítica</h3>
+              <p>Sistemas diseñados para alta concurrencia, encriptación avanzada y máxima estabilidad.</p>
+            </div>
           </div>
-          <div className="pilar-card">
-            <h3>Firmware Perpetuo</h3>
-            <p>Tu infraestructura siempre al día y protegida, sin pagos recurrentes.</p>
-          </div>
-          <div className="pilar-card">
-            <h3>Estabilidad Crítica</h3>
-            <p>Sistemas diseñados para alta concurrencia y encriptación avanzada.</p>
-          </div>
-        </div>
-      </section>
+        </section>
+      </AnimateOnScroll>
+      
     </div>
   )
 }
+
 export default Inicio

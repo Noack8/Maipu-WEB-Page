@@ -1,6 +1,6 @@
 import logo from '../assets/logo_en.png'; // Ajusta tu ruta
 import { SECTIONS } from '../config/sections';
-import './Navbar.css';
+import './Navbar.css'; 
 
 function Navbar({ activeSection, onNavigate }) {
   return (

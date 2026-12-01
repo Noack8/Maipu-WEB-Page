@@ -1,12 +1,13 @@
 .global-animated-bg {
-  position: fixed; /* Fijo para que no genere scroll */
+  position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  z-index: -1; /* Detrás de todo el contenido */
-  background-color: #f0f4f8; /* Fondo gris azulado muy claro, no blanco puro */
+  z-index: 0; /* 👈 CAMBIO CLAVE: Usa 0 en lugar de -1 */
+  background-color: #eef2f6; /* Color base para que las olas contrasten */
   overflow: hidden;
+  pointer-events: none; /* Permite hacer clic en el contenido de arriba */
 }
 
 .wave-bg {

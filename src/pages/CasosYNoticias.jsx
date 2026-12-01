@@ -62,12 +62,6 @@ function CasosYNoticias({ onViewDetail }) {
 
             <div className="post-footer">
               <p className="post-description">{post.descripcion}</p>
-              <button 
-                className="btn-leer-mas" 
-                onClick={() => onViewDetail(post, 'casos-y-noticias')}
-              >
-                Leer más
-              </button>
             </div>
           </article>
         ))}

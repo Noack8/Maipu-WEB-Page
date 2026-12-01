@@ -1,13 +1,15 @@
+/* src/components/Navbar.css */
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 5%;
   height: 80px;
-  background-color: #ffffff; /* Mantenemos el navbar blanco para que resalte el logo */
-  border-bottom: 1px solid #e5e7eb;
+  /* Fondo degradado Azul Oscuro a Azul Brillante */
+  background: linear-gradient(90deg, #0b1f3a 0%, #1a73e8 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   flex-shrink: 0;
-  z-index: 10; /* Para que esté por encima del fondo animado */
+  z-index: 10;
 }
 
 .topbar-brand {
@@ -17,8 +19,10 @@
 }
 
 .topbar-logo {
-  height: 30px;
+  height: 32px;
   width: auto;
+  /* Si el logo es de color oscuro, esto lo hace blanco automáticamente */
+  filter: brightness(0) invert(1); 
 }
 
 .topbar-links {
@@ -33,12 +37,13 @@
 .topbar-link {
   background: transparent;
   border: none;
-  color: #333333;
+  color: #e5e7eb; /* Texto casi blanco */
   font-size: 16px;
   font-weight: 500;
   padding: 10px 0;
   position: relative;
   transition: color 0.3s ease;
+  cursor: pointer;
 }
 
 .topbar-link::after {
@@ -48,15 +53,17 @@
   left: 50%;
   transform: translateX(-50%);
   width: 0;
-  height: 2px;
-  background-color: #0b4a8e;
+  height: 3px;
+  background-color: #60a5fa; /* Línea inferior brillante */
   transition: width 0.3s ease;
 }
 
-.topbar-link:hover, .topbar-link.is-active {
-  color: #0b4a8e;
+.topbar-link:hover, 
+.topbar-link.is-active {
+  color: #ffffff;
 }
 
-.topbar-link:hover::after, .topbar-link.is-active::after {
+.topbar-link:hover::after, 
+.topbar-link.is-active::after {
   width: 100%;
 }

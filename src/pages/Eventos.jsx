@@ -1,6 +1,6 @@
 // src/pages/Eventos.jsx
 import { eventosData } from '../data/eventosData'
-import ContactForm from '../components/ContactForm'
+
 import './Eventos.css'
 
 function Eventos({ onViewDetail }) {
@@ -28,12 +28,6 @@ function Eventos({ onViewDetail }) {
           </div>
         ))}
       </div>
-
-      <ContactForm
-        title="¿Interesado en que Maipu participe en tu evento?"
-        description="Déjanos tus datos y nos pondremos en contacto."
-        formType="evento"
-      />
     </div>
   )
 }
