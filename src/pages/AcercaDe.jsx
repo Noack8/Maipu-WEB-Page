@@ -1,10 +1,9 @@
 import './AcercaDe.css';
-import ContactForm from '../components/ContactForm'
 
 function AcercaDe() {
   return (
     <div className="about-page">
-      <h1>Contacta a Maipu México</h1>
+      <h1>Acerca de Nosotros</h1>
       <p className="about-subtitle">Conoce nuestra historia y contáctanos</p>
 
       <div className="about-grid">
@@ -12,7 +11,7 @@ function AcercaDe() {
           <h2>Nuestra Empresa</h2>
           <p>Maipu es líder en soluciones de red y ciberseguridad...</p>
           <h3>Contacto</h3>
-          <p>📍 Blvd. Miguel de Cervantes Saavedra 161, Granada, Miguel Hidalgo, 11520 Ciudad de México, CDMX</p>
+          <p>📍 Blvd. Miguel de Cervantes Saavedra 151, CDMX</p>
           <p>📞 +52 55 1234 5678</p>
           <p>✉️ contacto@maipu.mx</p>
         </div>
@@ -27,13 +26,7 @@ function AcercaDe() {
             loading="lazy">
           </iframe>
         </div>
-
       </div>
-      <ContactForm
-        title="¿Interesado en que Maipu participe en tu evento?"
-        description="Déjanos tus datos y nos pondremos en contacto."
-        formType="evento"
-      />
     </div>
   )
 }

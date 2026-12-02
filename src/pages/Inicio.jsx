@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './Inicio.css'
+import { HERO_SLIDES } from '../data/heroSlides' 
 import heroImg from '../assets/building.jpg' 
 import maipuEdificio from '../assets/building.jpg' 
 
@@ -27,49 +28,64 @@ const AnimateOnScroll = ({ children }) => {
 }
 
 function Inicio({ onNavigate }) {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prevSlide) => (prevSlide + 1) % HERO_SLIDES.length);
+    }, 5000);
+
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <div className="inicio-page">
-      
-      {/* HERO DIVIDIDO (50% Texto / 50% Imagen) */}
       <section className="hero-split">
-        
-        {/* Lado Izquierdo (Texto) */}
         <div className="hero-text-side">
-          {/* TEXTO CON DESTELLO ANIMADO */}
           <div className="shimmer-text">MAIPU MAKE IT INTELLIGENT</div>
           
-          {/* TÍTULO PRINCIPAL (Blanco sólido, grande) */}
-          <h1 className="hero-title">Soluciones TIC de Alto Nivel</h1>
-          
-          <p className="hero-subtitle">
-            Resiliencia, Innovación, Inversión Inteligente & Estrategia para el sector Corporativo y de Gobierno.
-          </p>
+          <div className="hero-reel-container">
+            <div 
+              className="hero-reel-track" 
+              style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+            >
+              {HERO_SLIDES.map((slide, index) => (
+                <div key={index} className="hero-slide-item">
+                  <h1 className="hero-title">{slide.titulo}</h1>
+                  <p className="hero-subtitle">{slide.subtitulo}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="reel-dots">
+            {HERO_SLIDES.map((_, index) => (
+              <span 
+                key={index} 
+                className={`dot ${index === currentSlide ? 'active' : ''}`}
+                onClick={() => setCurrentSlide(index)}
+              ></span>
+            ))}
+          </div>
+
           <button className="hero-btn" onClick={() => onNavigate('contacto')}>
             Contáctanos
           </button>
         </div>
 
-        {/* Lado Derecho (Imagen) */}
         <div className="hero-image-side">
           <img src={heroImg} alt="Maipu México" />
         </div>
       </section>
 
-      {/* PERFIL CORPORATIVO */}
       <AnimateOnScroll>
         <section className="perfil-corporativo">
           <h2>Perfil Corporativo</h2>
           <div className="perfil-content">
             <div className="perfil-text">
-              <p>
-                <strong>Maipu Communication Technologies</strong>, fundada en 1993, es líder en redes seguras, digitalización e IA aplicada, ciberseguridad e infraestructura de TI.
-              </p>
-              <p>
-                Desde 2015 forma parte de <strong>China Electronics Corporation (CEC)</strong>, el grupo más grande de electrónica, semiconductores y TI en China. Ranking Fortune Global 500 por 14 años.
-              </p>
-              <p>
-                Con <strong>+33 años de experiencia</strong>, construimos ecosistemas digitales seguros y autosuficientes.
-              </p>
+              <p><strong>Maipu Communication Technologies</strong>, fundada en 1993, es líder en redes seguras, digitalización e IA aplicada, ciberseguridad e infraestructura de TI.</p>
+              <p>Desde 2015 forma parte de <strong>China Electronics Corporation (CEC)</strong>, el grupo más grande de electrónica, semiconductores y TI en China. Ranking Fortune Global 500 por 14 años.</p>
+              <p>Con <strong>+33 años de experiencia</strong>, construimos ecosistemas digitales seguros y autosuficientes.</p>
             </div>
             <div className="perfil-image-container">
               <img src={maipuEdificio} alt="Edificio Corporativo Maipu" />
@@ -78,7 +94,6 @@ function Inicio({ onNavigate }) {
         </section>
       </AnimateOnScroll>
 
-      {/* PILARES TECNOLÓGICOS */}
       <AnimateOnScroll>
         <section className="pilares-tecnologicos">
           <h2>Telecomunicaciones de Alto Impacto</h2>
@@ -98,7 +113,6 @@ function Inicio({ onNavigate }) {
           </div>
         </section>
       </AnimateOnScroll>
-      
     </div>
   )
 }

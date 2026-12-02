@@ -1,6 +1,5 @@
 // src/pages/Eventos.jsx
 import { eventosData } from '../data/eventosData'
-
 import './Eventos.css'
 
 function Eventos({ onViewDetail }) {

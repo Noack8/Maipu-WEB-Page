@@ -4,7 +4,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import { postsData } from '../data/postsData';
-import logoMaipu from '../assets/logo_en.png'; // Ajusta tu ruta
+import logoMaipu from '../assets/logo_en_w.png'; 
 import './CasosYNoticias.css';
 
 function CasosYNoticias({ onViewDetail }) {
@@ -62,6 +62,9 @@ function CasosYNoticias({ onViewDetail }) {
 
             <div className="post-footer">
               <p className="post-description">{post.descripcion}</p>
+              <button className="card-button" onClick={() => onViewDetail(post, 'casos-y-noticias')}>
+                Leer más
+              </button>
             </div>
           </article>
         ))}
@@ -69,4 +72,5 @@ function CasosYNoticias({ onViewDetail }) {
     </div>
   );
 }
+
 export default CasosYNoticias;

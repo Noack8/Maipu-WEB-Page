@@ -1,0 +1,111 @@
+.manuales-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.manuales-header {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.manuales-header h1 {
+  color: #0b1f3a;
+  margin-bottom: 10px;
+}
+
+.manuales-header p {
+  color: #666;
+}
+
+.btn-logout {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 10px 20px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.manuales-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.manual-card {
+  display: flex;
+  flex-direction: row;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border-left: 5px solid #0b4a8e;
+  min-height: 250px;
+}
+
+.manual-image {
+  width: 35%;
+  background: #e9ecef;
+}
+
+.manual-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.manual-info {
+  width: 65%;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.manual-info h3 {
+  font-size: 1.5rem;
+  color: #0b1f3a;
+  margin-bottom: 15px;
+}
+
+.manual-info p {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.btn-descargar {
+  align-self: flex-start;
+  padding: 12px 24px;
+  background: linear-gradient(90deg, #0b1f3a 0%, #1a73e8 100%);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+
+.btn-descargar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(26, 115, 232, 0.4);
+}
+
+.no-manuales {
+  text-align: center;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+@media (max-width: 768px) {
+  .manual-card { flex-direction: column; }
+  .manual-image, .manual-info { width: 100%; }
+  .manual-image { height: 200px; }
+}

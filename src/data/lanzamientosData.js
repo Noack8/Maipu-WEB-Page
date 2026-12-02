@@ -3,7 +3,7 @@ export const lanzamientosData = [
     id: 1,
     titulo: 'Nuevo Switch Core Serie 8000',
     fecha: 'Enero 2027',
-    descripcion: 'Máximo rendimiento y capacidad libre de licenciamiento para Data Centers.', // Texto breve
+    descripcion: 'Máximo rendimiento y capacidad libre de licenciamiento para Data Centers.',
     imagen: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=1000'
   },
   {

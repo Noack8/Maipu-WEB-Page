@@ -6,14 +6,15 @@ function DetalleItem({ item, onBack }) {
   return (
     <div className="detalle-page">
       <button className="btn-volver" onClick={onBack}>← Volver</button>
-      
       <h1 className="detalle-title">{item.titulo}</h1>
       {item.fecha && <p className="detalle-fecha">{item.fecha}</p>}
       
       <div className="detalle-media">
-        {/* Si es un arreglo de media, mostramos la primera imagen */}
         {item.media && item.media[0] && item.media[0].type === 'image' && (
           <img src={item.media[0].src} alt={item.titulo} />
+        )}
+        {item.imagen && !item.media && (
+          <img src={item.imagen} alt={item.titulo} />
         )}
       </div>
 

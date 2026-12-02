@@ -1,25 +1,17 @@
-/* =========================================
-   PÁGINA: ACERCA DE MAIPU (INICIO)
-   ========================================= */
-
 .inicio-page {
   padding-bottom: 60px;
 }
 
-/* =========================================
-   1. HERO DIVIDIDO (50% / 50%)
-   ========================================= */
 .hero-split {
   display: flex;
   flex-direction: row;
   width: 100%;
-  height: 70vh;
-  min-height: 550px;
+  height: 75vh;
+  min-height: 600px;
   background-color: #0b1f3a;
   overflow: hidden;
 }
 
-/* Lado del Texto (Izquierda) */
 .hero-text-side {
   width: 50%;
   display: flex;
@@ -33,22 +25,17 @@
   z-index: 2;
 }
 
-/* TEXTO ANIMADO CON DESTELLOS (MAIPU MAKE IT INTELLIGENT) */
 .shimmer-text {
   font-size: 1rem;
   font-weight: 800;
   letter-spacing: 4px;
   text-transform: uppercase;
-  margin-bottom: 15px;
-  
-  /* Gradiente de brillo */
+  margin-bottom: 20px;
   background: linear-gradient(90deg, #60a5fa 0%, #ffffff 50%, #60a5fa 100%);
   background-size: 200% auto;
   color: transparent;
   -webkit-background-clip: text;
   background-clip: text;
-  
-  /* Animación */
   animation: shine 3s linear infinite;
 }
 
@@ -56,26 +43,69 @@
   to { background-position: 200% center; }
 }
 
-/* TÍTULO PRINCIPAL (Blanco sólido, gigante) */
+.hero-reel-container {
+  width: 100%;
+  height: 320px; 
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-reel-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-slide-item {
+  flex: 0 0 100%; 
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 40px; 
+}
+
 .hero-title {
-  font-size: clamp(3rem, 4.5vw, 5.5rem);
+  font-size: clamp(2.5rem, 3.5vw, 4rem);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.1;
   margin-bottom: 20px;
   letter-spacing: -1px;
-  
-  /* Color blanco puro */
   color: #ffffff; 
-  /* Sombra oscura sutil para profundidad */
   text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
 }
 
 .hero-subtitle {
   font-size: 1.2rem;
   line-height: 1.6;
-  margin-bottom: 30px;
   color: #e5e7eb;
-  max-width: 90%;
+}
+
+.reel-dots {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  margin-top: 20px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background-color: #ffffff;
+  transform: scale(1.2);
+}
+
+.dot:hover {
+  background-color: rgba(255, 255, 255, 0.7);
 }
 
 .hero-btn {
@@ -96,13 +126,11 @@
   box-shadow: 0 10px 25px rgba(0,0,0,0.3);
 }
 
-/* Lado de la Imagen (Derecha) */
 .hero-image-side {
   width: 50%;
   position: relative;
 }
 
-/* EL TRUCO DE LA FUSIÓN (25% Color, 75% Imagen) */
 .hero-image-side::before {
   content: '';
   position: absolute;
@@ -110,8 +138,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  /* Empieza con el azul (#1a73e8) y se desvanece rápido al 25% */
-  background: linear-gradient(90deg, #1a73e8 0%, rgba(26, 115, 232, 0) 25%);
+  background: linear-gradient(90deg, #1a73e8 0%, transparent 10%);
   z-index: 1;
 }
 
@@ -124,9 +151,6 @@
   z-index: 0;
 }
 
-/* =========================================
-   2. PERFIL CORPORATIVO Y PILARES
-   ========================================= */
 .perfil-corporativo, 
 .pilares-tecnologicos {
   padding: 80px 5%;
@@ -156,9 +180,7 @@
   color: #333;
 }
 
-.perfil-text p {
-  margin-bottom: 20px;
-}
+.perfil-text p { margin-bottom: 20px; }
 
 .perfil-image-container {
   flex: 1;
@@ -174,7 +196,6 @@
   object-fit: cover;
 }
 
-/* PILARES */
 .pilares-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -191,9 +212,7 @@
   transition: transform 0.3s ease;
 }
 
-.pilar-card:hover {
-  transform: translateY(-5px);
-}
+.pilar-card:hover { transform: translateY(-5px); }
 
 .pilar-card h3 {
   color: #0b1f3a;
@@ -206,9 +225,6 @@
   line-height: 1.6;
 }
 
-/* =========================================
-   3. ANIMACIONES DE SCROLL Y RESPONSIVE
-   ========================================= */
 .fade-in-section {
   opacity: 0;
   transform: translateY(30px);
@@ -231,8 +247,12 @@
     text-align: center;
     align-items: center;
   }
-  .hero-title {
-    font-size: 2.8rem;
+  .hero-reel-container {
+    height: 350px;
+  }
+  .hero-slide-item {
+    padding-right: 0;
+    align-items: center;
   }
   .hero-image-side {
     width: 100%;

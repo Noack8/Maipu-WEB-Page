@@ -9,7 +9,6 @@ function NuevosLanzamientos({ onViewDetail }) {
       <div className="lanzamientos-list">
         {lanzamientosData.map((item) => (
           <div key={item.id} className="lanzamiento-card">
-            {/* La imagen ahora ocupa MUCHO más espacio */}
             <div className="lanzamiento-image">
               {item.imagen ? (
                 <img src={item.imagen} alt={item.titulo} />
@@ -22,11 +21,8 @@ function NuevosLanzamientos({ onViewDetail }) {
               <h3>{item.titulo}</h3>
               <p className="lanzamiento-date">{item.fecha}</p>
               <p className="lanzamiento-desc">{item.descripcion}</p>
-              <button 
-                className="card-button"
-                onClick={() => onViewDetail(item, 'nuevos-lanzamientos')}
-              >
-                Saber más
+              <button className="card-button" onClick={() => onViewDetail(item, 'nuevos-lanzamientos')}>
+                Ver Detalles
               </button>
             </div>
           </div>
