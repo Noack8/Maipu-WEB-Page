@@ -68,9 +68,6 @@ function Inicio({ onNavigate }) {
             ))}
           </div>
 
-          <button className="hero-btn" onClick={() => onNavigate('contacto')}>
-            Contáctanos
-          </button>
         </div>
 
         <div className="hero-image-side">
