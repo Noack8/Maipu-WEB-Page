@@ -1,120 +1,169 @@
+/* ===== Página ===== */
 .lanzamientos-page {
-  padding: 60px 5%;
+  padding: 40px 20px;
   max-width: 1200px;
   margin: 0 auto;
 }
 
 .lanzamientos-page h1 {
   text-align: center;
-  color: #0b1f3a;
-  margin-bottom: 50px;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  color: #222;
 }
 
+/* ===== Grid ===== */
 .lanzamientos-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); /* Aqui se controla el tamaño de las tarjetas */
-  gap: 30px;
-  align-items: start; /* tarjetas de distinto alto se alinean arriba */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;                 /* ← espaciado entre tarjetas (ajústalo a tu gusto) */
+  align-items: start;        /* evita que todas las tarjetas se estiren a la más alta */
 }
 
+/* ===== Tarjeta ===== */
 .lanzamiento-card {
-  background: #ffffff;
-  border-radius: 12px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   overflow: hidden;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .lanzamiento-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* Sin altura fija: el contenedor se amolda a la imagen */
+/* ===== Imagen: altura AUTO (como la versión original) ===== */
 .lanzamiento-image {
   width: 100%;
   overflow: hidden;
-  background-color: #e9ecef; /* solo se ve si la imagen no carga */
+  background: transparent;   /* ← sin fondo gris ni negro */
+  position: relative;
+  margin: 0;
+  /* SIN height fija */
 }
 
-.lanzamiento-image img {
+.lanzamiento-swiper {
   width: 100%;
-  height: auto;      /* la altura sale sola del ancho */
-  display: block;    /* elimina el hueco fantasma bajo la imagen */
-  transition: transform 0.5s ease;
+  /* SIN height fija */
 }
 
-.lanzamiento-card:hover .lanzamiento-image img {
-  transform: scale(1.03);
-}
-
-.lanzamiento-image span {
+.lanzamiento-swiper-img {
+  width: 100%;
+  height: auto;              /* ← altura natural, sin franjas */
   display: block;
-  padding: 60px 20px;
-  text-align: center;
-  color: #888;
-  font-size: 0.9rem;
 }
 
-/* Info compacta debajo */
+/* ===== Detalles ===== */
 .lanzamiento-details {
-  padding: 14px 18px 16px;
+  padding: 15px 18px 20px;   /* ajusta aquí si quieres otro padding */
   display: flex;
   flex-direction: column;
+  gap: 8px;
+  flex: 1;
 }
 
 .lanzamiento-details h3 {
-  font-size: 1.05rem;
-  color: #0b1f3a;
-  margin: 0 0 4px;
-  line-height: 1.25;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;            
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}   
+  margin: 0;
+  font-size: 1.15rem;
+  color: #111;
+}
 
 .lanzamiento-date {
-  color: #0b4a8e;
-  font-weight: 600;
-  font-size: 0.8rem;
-  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: #777;
+  margin: 0;
 }
 
 .lanzamiento-desc {
-  color: #666;
-  font-size: 0.85rem;
-  line-height: 1.4;
-  margin: 0 0 12px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;         
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  font-size: 0.95rem;
+  color: #444;
+  margin: 0;
+  flex: 1;
 }
 
+/* ===== Botón ===== */
 .card-button {
-  background: #0b4a8e;
+  margin-top: 10px;
+  align-self: flex-start;
+  padding: 9px 18px;
+  background: #0066cc;
   color: #fff;
   border: none;
-  padding: 7px 14px;
   border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.9rem;
   cursor: pointer;
-  align-self: flex-start;
   transition: background 0.2s ease;
 }
 
 .card-button:hover {
-  background: #0b1f3a;
+  background: #004c99;
 }
 
-@media (max-width: 600px) {
-  .lanzamientos-grid {
-    grid-template-columns: 1fr;
+/* ===== Flechas ===== */
+.lanzamiento-swiper .swiper-button-next,
+.lanzamiento-swiper .swiper-button-prev {
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.lanzamiento-swiper .swiper-button-next::after,
+.lanzamiento-swiper .swiper-button-prev::after {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.lanzamiento-swiper .swiper-button-next:hover,
+.lanzamiento-swiper .swiper-button-prev:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* ===== Paginación ===== */
+.lanzamiento-swiper .swiper-pagination {
+  bottom: 6px !important;
+}
+
+.lanzamiento-swiper .swiper-pagination-bullet {
+  background: #fff;
+  opacity: 0.6;
+  width: 8px;
+  height: 8px;
+}
+
+.lanzamiento-swiper .swiper-pagination-bullet-active {
+  opacity: 1;
+  background: #0066cc;
+}
+
+/* ===== Iframe de LinkedIn dentro de la tarjeta ===== */
+.linkedin-embed-wrapper {
+  position: relative;
+  width: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+.linkedin-embed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .lanzamientos-page {
+    padding: 20px 12px;
+  }
+  .lanzamientos-page h1 {
+    font-size: 1.5rem;
   }
 }
