@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Navbar from './components/Navbar'
-import Footer from './components/Footer'
+import AnimatedBackground from './components/AnimatedBackground'
 import Inicio from './pages/Inicio' 
 import CasosYNoticias from './pages/CasosYNoticias'
 import NuevosLanzamientos from './pages/NuevosLanzamientos'
@@ -82,6 +82,8 @@ function App() {
 
   return (
     <div className="app-wrapper">
+      <AnimatedBackground /> 
+      
       <Navbar 
         activeSection={navActiveSection} 
         onNavigate={handleNavigate} 
@@ -90,7 +92,6 @@ function App() {
       <main className="app-main">
         {PageComponent}
       </main>
-      <Footer />
     </div>
   )
 }
