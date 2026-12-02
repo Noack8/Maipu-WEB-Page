@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Navbar from './components/Navbar'
 import AnimatedBackground from './components/AnimatedBackground'
+import ChatBubble from './components/ChatBubble';
 import Inicio from './pages/Inicio' 
 import CasosYNoticias from './pages/CasosYNoticias'
 import NuevosLanzamientos from './pages/NuevosLanzamientos'
@@ -92,6 +93,7 @@ function App() {
       <main className="app-main">
         {PageComponent}
       </main>
+      <ChatBubble />
     </div>
   )
 }

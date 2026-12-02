@@ -113,6 +113,30 @@ function Inicio({ onNavigate }) {
           </div>
         </section>
       </AnimateOnScroll>
+
+      <AnimateOnScroll>
+        <section className="mapa-contacto">
+          <h2>Datos de contacto</h2>
+          <div className="mapa-content">
+            <div className="mapa-info">
+              <h3>Oficinas Maipu México</h3>
+              <p>📍 Blvd. Miguel de Cervantes Saavedra 151, Granada, Miguel Hidalgo, 11520 CDMX</p>
+              <p>📞 +52 55 1234 5678</p>
+              <p>✉️ contacto@maipu.mx</p>
+            </div>
+            <div className="mapa-frame">
+              <iframe 
+                src="https://maps.google.com/maps?q=19.441112,-99.1965961&z=17&output=embed" 
+                width="100%" 
+                height="100%" 
+                style={{ border: 0 }} 
+                allowFullScreen="" 
+                loading="lazy">
+              </iframe>
+            </div>
+          </div>
+        </section>
+      </AnimateOnScroll>
     </div>
   )
 }

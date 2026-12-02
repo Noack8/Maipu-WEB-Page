@@ -4,7 +4,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import { postsData } from '../data/postsData';
-import logoMaipu from '../assets/logo_en_w.png'; 
+import logoMaipu from '../assets/logo_en.png'; 
 import './CasosYNoticias.css';
 
 function CasosYNoticias({ onViewDetail }) {

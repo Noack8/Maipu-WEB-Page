@@ -26,9 +26,9 @@
 }
 
 .shimmer-text {
-  font-size: 1rem;
+  font-size: 1.5rem; 
   font-weight: 800;
-  letter-spacing: 4px;
+  letter-spacing: 6px;
   text-transform: uppercase;
   margin-bottom: 20px;
   background: linear-gradient(90deg, #60a5fa 0%, #ffffff 50%, #60a5fa 100%);
@@ -37,6 +37,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   animation: shine 3s linear infinite;
+  text-shadow: 0 0 15px rgba(96, 165, 250, 0.7);
 }
 
 @keyframes shine {
@@ -267,5 +268,64 @@
   }
   .pilares-grid {
     grid-template-columns: 1fr;
+  }
+  
+}
+
+.mapa-contacto {
+  padding: 80px 5%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.mapa-contacto h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #0b1f3a;
+  margin-bottom: 40px;
+}
+
+.mapa-content {
+  display: flex;
+  gap: 40px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.mapa-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mapa-info h3 {
+  color: #0b1f3a;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+.mapa-info p {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.mapa-frame {
+  flex: 1;
+  height: 350px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .mapa-content {
+    flex-direction: column;
+  }
+  .mapa-frame {
+    height: 300px;
   }
 }
