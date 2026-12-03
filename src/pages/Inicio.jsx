@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './Inicio.css'
-import { HERO_SLIDES } from '../data/heroSlides' 
-import heroImg from '../assets/building.jpg' 
+import { HERO_SLIDES } from '../data/heroSlides'
+import { getHeroImages } from '../data/heroMedia'
 import maipuEdificio from '../assets/building.jpg' 
 
 const AnimateOnScroll = ({ children }) => {
@@ -30,48 +30,114 @@ const AnimateOnScroll = ({ children }) => {
 function Inicio({ onNavigate }) {
   const [currentSlide, setCurrentSlide] = useState(0);
 
+  const [heroImages] = useState(() =>
+    getHeroImages({ maxTotal: 3, aleatorio: true })
+  );
+
+  const [currentImage, setCurrentImage] = useState(0);
+
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prevSlide) => (prevSlide + 1) % HERO_SLIDES.length);
     }, 5000);
-
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (heroImages.length < 2) return;
+    const timer = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [heroImages.length]);
+
+  const imagenActual = heroImages[currentImage];
 
   return (
     <div className="inicio-page">
       <section className="hero-split">
-        <div className="hero-text-side">
-          <div className="shimmer-text">MAIPU MAKE IT INTELLIGENT</div>
-          
-          <div className="hero-reel-container">
-            <div 
-              className="hero-reel-track" 
-              style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-            >
-              {HERO_SLIDES.map((slide, index) => (
-                <div key={index} className="hero-slide-item">
-                  <h1 className="hero-title">{slide.titulo}</h1>
-                  <p className="hero-subtitle">{slide.subtitulo}</p>
-                </div>
+        <div className="hero-bg">
+          {heroImages.length > 0 ? (
+            heroImages.map((img, index) => (
+              <img
+                key={`${img.origen}-${img.id}-bg`}
+                src={img.src}
+                alt=""
+                aria-hidden="true"
+                className={`hero-bg-img ${index === currentImage ? 'active' : ''}`}
+              />
+            ))
+          ) : (
+            <img
+              src="https://placehold.co/1600x900?text=Maipu"
+              alt=""
+              aria-hidden="true"
+              className="hero-bg-img active"
+            />
+          )}
+          <div className="hero-bg-overlay" />
+        </div>
+
+        <div className="hero-content">
+          <div className="hero-text-side">
+            <div className="shimmer-text">MAIPU MAKE IT INTELLIGENT</div>
+
+            <div className="hero-reel-container">
+              <div
+                className="hero-reel-track"
+                style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+              >
+                {HERO_SLIDES.map((slide, index) => (
+                  <div key={index} className="hero-slide-item">
+                    <h1 className="hero-title">{slide.titulo}</h1>
+                    <p className="hero-subtitle">{slide.subtitulo}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="reel-dots">
+              {HERO_SLIDES.map((_, index) => (
+                <span
+                  key={index}
+                  className={`dot ${index === currentSlide ? 'active' : ''}`}
+                  onClick={() => setCurrentSlide(index)}
+                ></span>
               ))}
             </div>
           </div>
 
-          <div className="reel-dots">
-            {HERO_SLIDES.map((_, index) => (
-              <span 
-                key={index} 
-                className={`dot ${index === currentSlide ? 'active' : ''}`}
-                onClick={() => setCurrentSlide(index)}
-              ></span>
-            ))}
+          <div className="hero-card-side">
+            {imagenActual ? (
+              <div className="hero-card">
+                <div className="hero-card-image">
+                  <img src={imagenActual.src} alt={imagenActual.titulo} />
+                  <span className="hero-card-badge">
+                    {imagenActual.origen === 'lanzamiento'
+                      ? 'Nuevo Lanzamiento'
+                      : 'Caso / Noticia'}
+                  </span>
+                </div>
+                <div className="hero-card-body">
+                  <h3 className="hero-card-title">
+                    {imagenActual.titulo || 'Nuevo contenido'}
+                  </h3>
+                  <button
+                    className="hero-card-btn"
+                    onClick={() =>
+                      onNavigate?.(
+                        imagenActual.origen === 'lanzamiento'
+                          ? 'nuevos-lanzamientos'
+                          : 'casos-noticias'
+                      )
+                    }
+                  >
+                    Ver Detalles
+                  </button>
+                </div>
+              </div>
+            ) : null}
           </div>
-
-        </div>
-
-        <div className="hero-image-side">
-          <img src={heroImg} alt="Maipu México" />
         </div>
       </section>
 
@@ -122,12 +188,12 @@ function Inicio({ onNavigate }) {
               <p>✉️ contacto@maipu.mx</p>
             </div>
             <div className="mapa-frame">
-              <iframe 
-                src="https://maps.google.com/maps?q=19.441112,-99.1965961&z=17&output=embed" 
-                width="100%" 
-                height="100%" 
-                style={{ border: 0 }} 
-                allowFullScreen="" 
+              <iframe
+                src="https://maps.google.com/maps?q=19.441112,-99.1965961&z=17&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen=""
                 loading="lazy">
               </iframe>
             </div>
