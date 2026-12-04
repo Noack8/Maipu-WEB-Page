@@ -7,7 +7,6 @@ import 'swiper/css/navigation';
 import { lanzamientosData } from '../data/lanzamientosData';
 import './NuevosLanzamientos.css';
 
-// ── Helper para renderizar cada tipo de media ──
 function renderMedia(mediaItem, index, titulo) {
   if (mediaItem.type === 'image') {
     return (
@@ -49,7 +48,6 @@ function renderMedia(mediaItem, index, titulo) {
 }
 
 function NuevosLanzamientos({ onViewDetail }) {
-  // Orden por ID descendente: nuevos arriba, IDs bajos (1, 2, 3) abajo
   const lanzamientosOrdenados = [...lanzamientosData].sort(
     (a, b) => b.id - a.id
   );
@@ -60,7 +58,6 @@ function NuevosLanzamientos({ onViewDetail }) {
 
       <div className="lanzamientos-grid">
         {lanzamientosOrdenados.map((item) => {
-          // Si hay un video de LinkedIn, no autoplay (para que el usuario pueda verlo)
           const tieneVideo = item.media?.some(
             (m) => m.type === 'linkedin' || m.type === 'video'
           );

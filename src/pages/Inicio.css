@@ -5,8 +5,7 @@
 .hero-split {
   position: relative;
   width: 100%;
-  height: 75vh;
-  min-height: 600px;
+  min-height: 75vh;
   overflow: hidden;
   background-color: #0b1f3a;
 }
@@ -26,7 +25,7 @@
   opacity: 0;
   transition: opacity 1.2s ease;
   filter: blur(6px) brightness(0.55) saturate(1.1);
-  transform: scale(1.08); 
+  transform: scale(1.08);
 }
 
 .hero-bg-img.active {
@@ -50,8 +49,9 @@
   z-index: 2;
   display: flex;
   flex-direction: row;
+  align-items: center;
   width: 100%;
-  height: 100%;
+  min-height: 75vh;
 }
 
 .hero-text-side {
@@ -127,7 +127,6 @@
 .reel-dots {
   display: flex;
   gap: 10px;
-  margin-bottom: 30px;
   margin-top: 20px;
 }
 
@@ -149,62 +148,54 @@
   background-color: rgba(255, 255, 255, 0.7);
 }
 
-.hero-btn {
-  background: #ffffff;
-  color: #0b1f3a;
-  padding: 14px 35px;
-  border: none;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.hero-btn:hover {
-  background: #f0f4f8;
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-}
-
 .hero-card-side {
   width: 45%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 6% 0 2%;
+  padding: 40px 6% 40px 2%;
+}
+
+.hero-card-wrapper {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
 }
 
 .hero-card {
   width: 100%;
-  max-width: 420px;
   background: #ffffff;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-  display: flex;
-  flex-direction: column;
-  animation: cardFadeIn 0.6s ease;
+  animation: slide-in-left 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes cardFadeIn {
-  from { opacity: 0; transform: translateY(20px) scale(0.98); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-120px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .hero-card-image {
   position: relative;
   width: 100%;
-  height: 220px;
-  overflow: hidden;
-  background: #e5e7eb;
+  background: #0b1f3a;
 }
 
 .hero-card-image img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
+  object-fit: contain;
 }
 
 .hero-card-badge {
@@ -221,23 +212,10 @@
   text-transform: uppercase;
 }
 
-.hero-card-body {
-  padding: 20px 22px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.hero-card-title {
-  margin: 0;
-  font-size: 1.25rem;
-  color: #0b1f3a;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
 .hero-card-btn {
-  align-self: flex-start;
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
   padding: 10px 20px;
   background: #0066cc;
   color: #ffffff;
@@ -246,6 +224,7 @@
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
@@ -254,55 +233,49 @@
   transform: translateY(-2px);
 }
 
-@media (max-width: 900px) {
-  .hero-split {
-    height: auto;
-    min-height: 0;
-  }
-
-  .hero-content {
-    flex-direction: column;
-    padding: 40px 5%;
-  }
-
-  .hero-text-side {
-    width: 100%;
-    padding: 20px 0;
-    text-align: center;
-    align-items: center;
-  }
-
-  .hero-reel-container {
-    height: 300px;
-  }
-
-  .hero-slide-item {
-    padding-right: 0;
-    align-items: center;
-  }
-
-  .hero-card-side {
-    width: 100%;
-    padding: 10px 0 20px;
-  }
-
-  .hero-card {
-    max-width: 100%;
-  }
-
-  .hero-card-image {
-    height: 200px;
-  }
+.hero-card-dots {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
 }
 
-.perfil-corporativo, 
+.card-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.card-dot.active {
+  background-color: #ffffff;
+  transform: scale(1.25);
+}
+
+.card-dot:hover {
+  background-color: rgba(255, 255, 255, 0.75);
+}
+
+.fade-in-section {
+  opacity: 0;
+  transform: translateX(-120px);
+  transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fade-in-section.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.perfil-corporativo,
 .pilares-tecnologicos {
   padding: 80px 5%;
   max-width: 1400px;
   margin: 0 auto;
 }
 
-.perfil-corporativo h2, 
+.perfil-corporativo h2,
 .pilares-tecnologicos h2 {
   text-align: center;
   font-size: 2.5rem;
@@ -369,52 +342,6 @@
   line-height: 1.6;
 }
 
-.fade-in-section {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
-
-.fade-in-section.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (max-width: 900px) {
-  .hero-split {
-    flex-direction: column;
-    height: auto;
-  }
-  .hero-text-side {
-    width: 100%;
-    padding: 60px 5%;
-    text-align: center;
-    align-items: center;
-  }
-  .hero-reel-container {
-    height: 350px;
-  }
-  .hero-slide-item {
-    padding-right: 0;
-    align-items: center;
-  }
-  .hero-image-side {
-    width: 100%;
-    height: 300px;
-  }
-  .perfil-content {
-    flex-direction: column;
-  }
-  .perfil-image-container {
-    width: 100%;
-    height: 250px;
-  }
-  .pilares-grid {
-    grid-template-columns: 1fr;
-  }
-  
-}
-
 .mapa-contacto {
   padding: 80px 5%;
   max-width: 1400px;
@@ -465,9 +392,59 @@
 }
 
 @media (max-width: 900px) {
+  .hero-split {
+    min-height: 0;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 40px 5%;
+    min-height: 0;
+  }
+
+  .hero-text-side {
+    width: 100%;
+    padding: 20px 0;
+    text-align: center;
+    align-items: center;
+  }
+
+  .hero-reel-container {
+    height: 300px;
+  }
+
+  .hero-slide-item {
+    padding-right: 0;
+    align-items: center;
+  }
+
+  .hero-card-side {
+    width: 100%;
+    padding: 10px 0 20px;
+  }
+
+  .hero-card-wrapper {
+    max-width: 100%;
+  }
+
+  .perfil-content {
+    flex-direction: column;
+  }
+
+  .perfil-image-container {
+    width: 100%;
+    height: 250px;
+  }
+
+  .pilares-grid {
+    grid-template-columns: 1fr;
+  }
+
   .mapa-content {
     flex-direction: column;
   }
+
   .mapa-frame {
     height: 300px;
   }

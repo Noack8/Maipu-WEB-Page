@@ -1,9 +1,13 @@
-body, html {
+html,
+body {
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
   font-family: system-ui, -apple-system, sans-serif;
   background-color: transparent !important;
+}
+
+body {
+  overflow-x: clip;
 }
 
 #root {

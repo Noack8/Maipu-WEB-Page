@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import './Inicio.css'
 import { HERO_SLIDES } from '../data/heroSlides'
 import { getHeroImages } from '../data/heroMedia'
-import maipuEdificio from '../assets/building.jpg' 
+import maipuEdificio from '../assets/building.jpg'
 
 const AnimateOnScroll = ({ children }) => {
   const ref = useRef(null)
@@ -27,31 +27,44 @@ const AnimateOnScroll = ({ children }) => {
   )
 }
 
-function Inicio({ onNavigate }) {
-  const [currentSlide, setCurrentSlide] = useState(0);
+function Inicio({ onNavigate, onViewDetail }) {
+  const [currentSlide, setCurrentSlide] = useState(0)
 
   const [heroImages] = useState(() =>
     getHeroImages({ maxTotal: 3, aleatorio: true })
-  );
+  )
 
-  const [currentImage, setCurrentImage] = useState(0);
+  const [currentImage, setCurrentImage] = useState(0)
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentSlide((prevSlide) => (prevSlide + 1) % HERO_SLIDES.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
+      setCurrentSlide((prevSlide) => (prevSlide + 1) % HERO_SLIDES.length)
+    }, 5000)
+    return () => clearInterval(timer)
+  }, [])
 
   useEffect(() => {
-    if (heroImages.length < 2) return;
+    if (heroImages.length < 2) return
     const timer = setInterval(() => {
-      setCurrentImage((prev) => (prev + 1) % heroImages.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [heroImages.length]);
+      setCurrentImage((prev) => (prev + 1) % heroImages.length)
+    }, 5000)
+    return () => clearInterval(timer)
+  }, [heroImages.length])
 
-  const imagenActual = heroImages[currentImage];
+  const imagenActual = heroImages[currentImage]
+
+  const handleSaberMas = () => {
+    if (!imagenActual) return
+    if (onViewDetail) {
+      onViewDetail(imagenActual, 'inicio')
+    } else if (onNavigate) {
+      onNavigate(
+        imagenActual.origen === 'lanzamiento'
+          ? 'nuevos-lanzamientos'
+          : 'casos-noticias'
+      )
+    }
+  }
 
   return (
     <div className="inicio-page">
@@ -109,31 +122,29 @@ function Inicio({ onNavigate }) {
 
           <div className="hero-card-side">
             {imagenActual ? (
-              <div className="hero-card">
-                <div className="hero-card-image">
-                  <img src={imagenActual.src} alt={imagenActual.titulo} />
-                  <span className="hero-card-badge">
-                    {imagenActual.origen === 'lanzamiento'
-                      ? 'Nuevo Lanzamiento'
-                      : 'Caso / Noticia'}
-                  </span>
+              <div className="hero-card-wrapper">
+                <div className="hero-card" key={imagenActual.id}>
+                  <div className="hero-card-image">
+                    <img src={imagenActual.src} alt={imagenActual.titulo} />
+                    <span className="hero-card-badge">
+                      {imagenActual.origen === 'lanzamiento'
+                        ? 'Nuevo Lanzamiento'
+                        : 'Caso / Noticia'}
+                    </span>
+                    <button className="hero-card-btn" onClick={handleSaberMas}>
+                      Saber más
+                    </button>
+                  </div>
                 </div>
-                <div className="hero-card-body">
-                  <h3 className="hero-card-title">
-                    {imagenActual.titulo || 'Nuevo contenido'}
-                  </h3>
-                  <button
-                    className="hero-card-btn"
-                    onClick={() =>
-                      onNavigate?.(
-                        imagenActual.origen === 'lanzamiento'
-                          ? 'nuevos-lanzamientos'
-                          : 'casos-noticias'
-                      )
-                    }
-                  >
-                    Ver Detalles
-                  </button>
+
+                <div className="hero-card-dots">
+                  {heroImages.map((_, index) => (
+                    <span
+                      key={index}
+                      className={`card-dot ${index === currentImage ? 'active' : ''}`}
+                      onClick={() => setCurrentImage(index)}
+                    ></span>
+                  ))}
                 </div>
               </div>
             ) : null}

@@ -1,13 +1,17 @@
 .topbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 5%;
   height: 80px;
+  box-sizing: border-box;
   background: linear-gradient(90deg, #0b1f3a 0%, #1a73e8 100%);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  flex-shrink: 0;
-  z-index: 10;
+  z-index: 9999;
 }
 
 .topbar-brand {
@@ -19,7 +23,7 @@
 .topbar-logo {
   height: 32px;
   width: auto;
-  filter: brightness(0) invert(1); 
+  filter: brightness(0) invert(1);
 }
 
 .topbar-links {
@@ -68,12 +72,40 @@
   transition: width 0.3s ease;
 }
 
-.topbar-link:hover, 
+.topbar-link:hover,
 .topbar-link.is-active {
   color: #ffffff;
 }
 
-.topbar-link:hover::after, 
+.topbar-link:hover::after,
 .topbar-link.is-active::after {
   width: 100%;
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    height: auto;
+    min-height: 64px;
+    padding: 10px 4%;
+    flex-wrap: wrap;
+  }
+
+  .topbar-logo {
+    height: 26px;
+  }
+
+  .topbar-links {
+    width: 100%;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .topbar-link {
+    font-size: 14px;
+    padding: 8px 0;
+    width: 100%;
+    text-align: center;
+  }
 }

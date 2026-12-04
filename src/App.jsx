@@ -9,6 +9,8 @@ import AcercaDe from './pages/AcercaDe'
 import DetalleItem from './pages/DetalleItem'
 import Login from './pages/Login'
 import Manuales from './pages/Manuales'
+import { postsData } from './data/postsData'
+import { lanzamientosData } from './data/lanzamientosData'
 import './App.css'
 
 function App() {
@@ -33,11 +35,35 @@ function App() {
     setActiveSection('inicio');
   };
 
-  const handleViewDetail = (item, fromPage) => {
-    setSelectedItem(item); 
-    setPreviousPage(fromPage); 
-    setActiveSection('detalle'); 
-    window.scrollTo(0, 0);
+  const handleViewDetail = (itemOrId, fromPage) => {
+  const id = typeof itemOrId === 'object' ? itemOrId.id : itemOrId
+  const origen =
+    typeof itemOrId === 'object' && itemOrId.origen
+      ? itemOrId.origen
+      : fromPage === 'nuevos-lanzamientos'
+      ? 'lanzamiento'
+      : fromPage === 'casos-y-noticias'
+      ? 'caso'
+      : undefined
+
+  let found
+
+  if (origen === 'lanzamiento') {
+    found = lanzamientosData.find((x) => x.id === id)
+  } else if (origen === 'caso' || origen === 'casos' || origen === 'noticia') {
+    found = postsData.find((x) => x.id === id)
+  } else {
+    found =
+      postsData.find((x) => x.id === id) ||
+      lanzamientosData.find((x) => x.id === id)
+  }
+
+  if (!found) return
+
+  setSelectedItem(found)
+  setPreviousPage(fromPage || 'inicio')
+  setActiveSection('detalle')
+  window.scrollTo(0, 0)
   }
   
   const handleBack = () => {
@@ -65,7 +91,7 @@ function App() {
   } else if (activeSection === 'manuales') {
     PageComponent = user ? <Manuales user={user} onLogout={handleLogout} /> : <Login onLogin={handleLogin} />
   } else if (activeSection === 'inicio') {
-    PageComponent = <Inicio onNavigate={handleNavigate} />
+    PageComponent = <Inicio onNavigate={handleNavigate} onViewDetail={handleViewDetail} />
   } else if (activeSection === 'casos-y-noticias') {
     PageComponent = <CasosYNoticias onViewDetail={handleViewDetail} />
   } else if (activeSection === 'nuevos-lanzamientos') {
