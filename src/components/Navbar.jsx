@@ -17,9 +17,12 @@ function Navbar({ activeSection, onNavigate, isLoggedIn }) {
           }
 
           return (
-            <li key={section.id} style={{ display: 'flex', alignItems: 'center' }}>
+            <li
+              key={section.id}
+              className={`nav-item${section.id === 'socios' ? ' nav-socios' : ''}`}
+            >
               {section.id === 'socios' && (
-                <span style={{ color: 'rgba(255,255,255,0.5)', margin: '0 20px', fontSize: '1.2rem', fontWeight: '300' }}>|</span>
+                <span className="nav-divider">|</span>
               )}
               <button
                 type="button"
@@ -33,7 +36,7 @@ function Navbar({ activeSection, onNavigate, isLoggedIn }) {
         })}
       </ul>
     </nav>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;

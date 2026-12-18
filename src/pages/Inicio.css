@@ -185,6 +185,17 @@
   }
 }
 
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(120px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 .hero-card-image {
   position: relative;
   width: 100%;
@@ -399,33 +410,114 @@
   .hero-content {
     flex-direction: column;
     align-items: stretch;
-    padding: 40px 5%;
+    padding: 24px 4% 32px;
     min-height: 0;
+    box-sizing: border-box;
+    gap: 8px;
   }
 
   .hero-text-side {
     width: 100%;
-    padding: 20px 0;
+    padding: 8px 0 0;
     text-align: center;
     align-items: center;
+    box-sizing: border-box;
+  }
+
+  .shimmer-text {
+    font-size: 1.25rem;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    text-align: center;
+    line-height: 1.2;
   }
 
   .hero-reel-container {
-    height: 300px;
+    height: auto;
+    min-height: 210px;
+    width: 100%;
+  }
+
+  .hero-reel-track {
+    height: auto;
+    align-items: stretch;
   }
 
   .hero-slide-item {
-    padding-right: 0;
+    height: auto;
+    min-height: 210px;
+    padding: 0 4px;
+    justify-content: center;
     align-items: center;
+    box-sizing: border-box;
+  }
+
+  .hero-title {
+    font-size: clamp(1.7rem, 7vw, 2.5rem);
+    line-height: 1.15;
+    margin-bottom: 14px;
+    overflow-wrap: break-word;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
+    padding: 0 4px;
+  }
+
+  .reel-dots {
+    margin-top: 14px;
   }
 
   .hero-card-side {
     width: 100%;
-    padding: 10px 0 20px;
+    padding: 8px 0 16px;
+    box-sizing: border-box;
   }
 
   .hero-card-wrapper {
     max-width: 100%;
+    gap: 10px;
+  }
+
+  .hero-card {
+    border-radius: 12px;
+  }
+
+  .hero-card-image img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .hero-card-badge {
+    top: 8px;
+    left: 8px;
+    font-size: 0.65rem;
+    padding: 4px 10px;
+  }
+
+  .hero-card-btn {
+    right: 10px;
+    bottom: 10px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+  /* ===== Swipe táctil ===== */
+  .hero-text-side,
+  .hero-card-side {
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* La tarjeta entra desde la derecha cuando el swipe es "siguiente" */
+  .hero-card.card-from-right {
+    animation: slide-in-right 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .perfil-content {

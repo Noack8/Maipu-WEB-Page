@@ -27,31 +27,92 @@ const AnimateOnScroll = ({ children }) => {
   )
 }
 
+const SWIPE_THRESHOLD = 40 // px mínimos para considerar swipe horizontal
+
 function Inicio({ onNavigate, onViewDetail }) {
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [currentImage, setCurrentImage] = useState(0)
+  const [timerReset, setTimerReset] = useState(0)
+  // 'left' = la nueva tarjeta entra desde la izquierda (por defecto, igual que antes)
+  // 'right' = la nueva tarjeta entra desde la derecha (para swipe "siguiente")
+  const [cardDirection, setCardDirection] = useState('left')
 
   const [heroImages] = useState(() =>
     getHeroImages({ maxTotal: 3, aleatorio: true })
   )
 
-  const [currentImage, setCurrentImage] = useState(0)
+  const textTouchStart = useRef(null)
+  const cardTouchStart = useRef(null)
 
+  // Auto-avance del texto (se reinicia al interactuar)
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentSlide((prevSlide) => (prevSlide + 1) % HERO_SLIDES.length)
+      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length)
     }, 5000)
     return () => clearInterval(timer)
-  }, [])
+  }, [timerReset])
 
+  // Auto-avance de la tarjeta (se reinicia al interactuar)
   useEffect(() => {
     if (heroImages.length < 2) return
     const timer = setInterval(() => {
+      setCardDirection('right')
       setCurrentImage((prev) => (prev + 1) % heroImages.length)
     }, 5000)
     return () => clearInterval(timer)
-  }, [heroImages.length])
+  }, [heroImages.length, timerReset])
 
   const imagenActual = heroImages[currentImage]
+
+  /* ---------- SWIPE: texto ---------- */
+  const handleTextTouchStart = (e) => {
+    const t = e.touches[0]
+    textTouchStart.current = { x: t.clientX, y: t.clientY }
+  }
+  const handleTextTouchEnd = (e) => {
+    if (!textTouchStart.current) return
+    const t = e.changedTouches[0]
+    const dx = t.clientX - textTouchStart.current.x
+    const dy = t.clientY - textTouchStart.current.y
+    textTouchStart.current = null
+    if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) <= Math.abs(dy)) return
+    if (dx < 0) {
+      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length)
+    } else {
+      setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
+    }
+    setTimerReset((n) => n + 1)
+  }
+  const handleTextTouchCancel = () => {
+    textTouchStart.current = null
+  }
+
+  /* ---------- SWIPE: tarjeta ---------- */
+  const handleCardTouchStart = (e) => {
+    const t = e.touches[0]
+    cardTouchStart.current = { x: t.clientX, y: t.clientY }
+  }
+  const handleCardTouchEnd = (e) => {
+    if (!cardTouchStart.current) return
+    const t = e.changedTouches[0]
+    const dx = t.clientX - cardTouchStart.current.x
+    const dy = t.clientY - cardTouchStart.current.y
+    cardTouchStart.current = null
+    if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) <= Math.abs(dy)) return
+    if (dx < 0) {
+      // swipe izquierda → siguiente → nueva tarjeta entra por la derecha
+      setCardDirection('right')
+      setCurrentImage((prev) => (prev + 1) % heroImages.length)
+    } else {
+      // swipe derecha → anterior → nueva tarjeta entra por la izquierda
+      setCardDirection('left')
+      setCurrentImage((prev) => (prev - 1 + heroImages.length) % heroImages.length)
+    }
+    setTimerReset((n) => n + 1)
+  }
+  const handleCardTouchCancel = () => {
+    cardTouchStart.current = null
+  }
 
   const handleSaberMas = () => {
     if (!imagenActual) return
@@ -92,7 +153,12 @@ function Inicio({ onNavigate, onViewDetail }) {
         </div>
 
         <div className="hero-content">
-          <div className="hero-text-side">
+          <div
+            className="hero-text-side"
+            onTouchStart={handleTextTouchStart}
+            onTouchEnd={handleTextTouchEnd}
+            onTouchCancel={handleTextTouchCancel}
+          >
             <div className="shimmer-text">MAIPU MAKE IT INTELLIGENT</div>
 
             <div className="hero-reel-container">
@@ -114,16 +180,27 @@ function Inicio({ onNavigate, onViewDetail }) {
                 <span
                   key={index}
                   className={`dot ${index === currentSlide ? 'active' : ''}`}
-                  onClick={() => setCurrentSlide(index)}
+                  onClick={() => {
+                    setCurrentSlide(index)
+                    setTimerReset((n) => n + 1)
+                  }}
                 ></span>
               ))}
             </div>
           </div>
 
-          <div className="hero-card-side">
+          <div
+            className="hero-card-side"
+            onTouchStart={handleCardTouchStart}
+            onTouchEnd={handleCardTouchEnd}
+            onTouchCancel={handleCardTouchCancel}
+          >
             {imagenActual ? (
               <div className="hero-card-wrapper">
-                <div className="hero-card" key={imagenActual.id}>
+                <div
+                  className={`hero-card ${cardDirection === 'right' ? 'card-from-right' : ''}`}
+                  key={imagenActual.id}
+                >
                   <div className="hero-card-image">
                     <img src={imagenActual.src} alt={imagenActual.titulo} />
                     <span className="hero-card-badge">
@@ -142,7 +219,11 @@ function Inicio({ onNavigate, onViewDetail }) {
                     <span
                       key={index}
                       className={`card-dot ${index === currentImage ? 'active' : ''}`}
-                      onClick={() => setCurrentImage(index)}
+                      onClick={() => {
+                        setCardDirection(index > currentImage ? 'right' : 'left')
+                        setCurrentImage(index)
+                        setTimerReset((n) => n + 1)
+                      }}
                     ></span>
                   ))}
                 </div>

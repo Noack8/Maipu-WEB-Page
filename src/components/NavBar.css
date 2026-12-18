@@ -85,27 +85,66 @@
 @media (max-width: 768px) {
   .topbar {
     height: auto;
-    min-height: 64px;
-    padding: 10px 4%;
-    flex-wrap: wrap;
+    min-height: 54px;
+    padding: 6px 8px;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .topbar-brand {
+    flex-shrink: 0;
   }
 
   .topbar-logo {
-    height: 26px;
+    height: 19px;
   }
 
   .topbar-links {
-    width: 100%;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 8px;
-    padding-bottom: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    align-items: center;
+    justify-items: center;
+    column-gap: 2px;
+    row-gap: 1px;
   }
 
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  /* Nueva distribución móvil:
+     Fila 1: Casos y Noticias | Nuevos Lanzamientos
+     Fila 2: Acerca de Maipu  | Socios */
+  .nav-item:nth-child(2) { order: 1; } /* Casos y Noticias */
+  .nav-item:nth-child(3) { order: 2; } /* Nuevos Lanzamientos */
+  .nav-item:nth-child(1) { order: 3; } /* Acerca de Maipu */
+  .nav-item.nav-socios  { order: 4; } /* Socios */
+
   .topbar-link {
-    font-size: 14px;
-    padding: 8px 0;
-    width: 100%;
+    font-size: clamp(14px, 3.8vw, 16px);
+    letter-spacing: -0.4px;
+    padding: 2px 0;
+    width: auto;
     text-align: center;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .topbar-link::after {
+    height: 2px;
+    bottom: 0;
+  }
+
+  /* Quitar el separador | en móvil */
+  .nav-divider {
+    display: none;
   }
 }

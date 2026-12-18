@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import AnimatedBackground from './components/AnimatedBackground'
 import ChatBubble from './components/ChatBubble';
@@ -23,64 +23,129 @@ function App() {
     return saved ? JSON.parse(saved) : null;
   });
 
+  /* ============================================================
+     Historial del navegador
+     - Al montar: si hay estado previo (refresh), lo restauramos;
+       si no, marcamos "inicio" con replaceState (sin cambiar URL).
+     - Cada navegación interna empuja un estado con pushState.
+     - El botón físico "back" del móvil dispara popstate y nosotros
+       restauramos la sección/ítem correspondiente.
+     ============================================================ */
+  useEffect(() => {
+    const state = window.history.state;
+    if (state && state.section) {
+      setActiveSection(state.section);
+      if (state.section === 'detalle' && state.item) {
+        setSelectedItem(state.item);
+        setPreviousPage(state.previousPage || 'inicio');
+      }
+    } else {
+      window.history.replaceState({ section: 'inicio' }, '');
+    }
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = (e) => {
+      const state = e.state;
+      if (!state || !state.section) {
+        setActiveSection('inicio');
+        setSelectedItem(null);
+        setPreviousPage('inicio');
+        window.scrollTo(0, 0);
+        return;
+      }
+      setActiveSection(state.section);
+      if (state.section === 'detalle' && state.item) {
+        setSelectedItem(state.item);
+        setPreviousPage(state.previousPage || 'inicio');
+      } else {
+        setSelectedItem(null);
+      }
+      window.scrollTo(0, 0);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   const handleLogin = (userData) => {
     setUser(userData);
     localStorage.setItem('maipuUser', JSON.stringify(userData));
+    // replaceState: sustituye la entrada "login" por "manuales"
+    // así el back va directo a la página previa al login.
+    window.history.replaceState({ section: 'manuales' }, '');
     setActiveSection('manuales');
   };
 
   const handleLogout = () => {
     setUser(null);
     localStorage.removeItem('maipuUser');
+    // replaceState: evita que el back lleve a "manuales" estando ya deslogueado
+    window.history.replaceState({ section: 'inicio' }, '');
     setActiveSection('inicio');
   };
 
   const handleViewDetail = (itemOrId, fromPage) => {
-  const id = typeof itemOrId === 'object' ? itemOrId.id : itemOrId
-  const origen =
-    typeof itemOrId === 'object' && itemOrId.origen
-      ? itemOrId.origen
-      : fromPage === 'nuevos-lanzamientos'
-      ? 'lanzamiento'
-      : fromPage === 'casos-y-noticias'
-      ? 'caso'
-      : undefined
+    const id = typeof itemOrId === 'object' ? itemOrId.id : itemOrId
+    const origen =
+      typeof itemOrId === 'object' && itemOrId.origen
+        ? itemOrId.origen
+        : fromPage === 'nuevos-lanzamientos'
+        ? 'lanzamiento'
+        : fromPage === 'casos-y-noticias'
+        ? 'caso'
+        : undefined
 
-  let found
+    let found
 
-  if (origen === 'lanzamiento') {
-    found = lanzamientosData.find((x) => x.id === id)
-  } else if (origen === 'caso' || origen === 'casos' || origen === 'noticia') {
-    found = postsData.find((x) => x.id === id)
-  } else {
-    found =
-      postsData.find((x) => x.id === id) ||
-      lanzamientosData.find((x) => x.id === id)
-  }
+    if (origen === 'lanzamiento') {
+      found = lanzamientosData.find((x) => x.id === id)
+    } else if (origen === 'caso' || origen === 'casos' || origen === 'noticia') {
+      found = postsData.find((x) => x.id === id)
+    } else {
+      found =
+        postsData.find((x) => x.id === id) ||
+        lanzamientosData.find((x) => x.id === id)
+    }
 
-  if (!found) return
+    if (!found) return
 
-  setSelectedItem(found)
-  setPreviousPage(fromPage || 'inicio')
-  setActiveSection('detalle')
-  window.scrollTo(0, 0)
+    const prev = fromPage || 'inicio'
+    window.history.pushState(
+      { section: 'detalle', item: found, previousPage: prev },
+      ''
+    )
+    setSelectedItem(found)
+    setPreviousPage(prev)
+    setActiveSection('detalle')
+    window.scrollTo(0, 0)
   }
   
   const handleBack = () => {
-    setSelectedItem(null); 
-    setActiveSection(previousPage); 
-    window.scrollTo(0, 0);
+    // Si estamos en "detalle" y hay historial, dejamos que el botón
+    // "back" del navegador haga su trabajo: popstate restaura la sección.
+    if (window.history.state && window.history.state.section === 'detalle') {
+      window.history.back();
+    } else {
+      // Fallback (no debería ocurrir en flujo normal)
+      setSelectedItem(null);
+      setActiveSection(previousPage);
+      window.history.replaceState({ section: previousPage }, '');
+      window.scrollTo(0, 0);
+    }
   }
   
   const handleNavigate = (section) => {
+    let targetSection = section;
     if (section === 'manuales' && !user) {
-      setActiveSection('login');
+      targetSection = 'login';
     } else if (section === 'socios') {
-      setActiveSection(user ? 'manuales' : 'login');
-    } else {
-      setSelectedItem(null);
-      setActiveSection(section);
+      targetSection = user ? 'manuales' : 'login';
     }
+
+    window.history.pushState({ section: targetSection }, '');
+    setSelectedItem(null);
+    setActiveSection(targetSection);
     window.scrollTo(0, 0);
   }
 
