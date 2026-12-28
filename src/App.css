@@ -3,6 +3,7 @@
   flex-direction: column;
   min-height: 100vh;
   position: relative;
+  background-color: transparent;
 }
 
 .app-main {
@@ -24,14 +25,14 @@
   letter-spacing: 0.5px;
   box-shadow: 0 4px 12px rgba(11, 74, 142, 0.3);
   transition: all 0.3s ease;
-  align-self: flex-start; 
+  align-self: flex-start;
   margin-top: 10px;
 }
 
 .card-button:hover {
   background: linear-gradient(90deg, #1a73e8 0%, #0b1f3a 100%);
   box-shadow: 0 6px 15px rgba(11, 74, 142, 0.5);
-  transform: translateY(-2px); 
+  transform: translateY(-2px);
 }
 
 .card-button:active {
