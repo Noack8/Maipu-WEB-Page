@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import AnimatedBackground from './components/AnimatedBackground'
 import ChatBubble from './components/ChatBubble';
-import Inicio from './pages/Inicio' 
+import Inicio from './pages/Home' 
 import CasosYNoticias from './pages/CasosYNoticias'
 import NuevosLanzamientos from './pages/NuevosLanzamientos'
 import AcercaDe from './pages/AcercaDe'
